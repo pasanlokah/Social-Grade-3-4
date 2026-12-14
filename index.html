@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>童年守護者：消失的五把鑰匙｜國小三年級社會互動密室逃脫</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 首頁畫面 -->
+    <section id="screen-home" class="screen screen-home active" aria-label="遊戲首頁">
+      <div class="paper-bg-decor" aria-hidden="true">
+        <div class="decor-cloud c1"></div>
+        <div class="decor-cloud c2"></div>
+        <div class="decor-hill h1"></div>
+        <div class="decor-hill h2"></div>
+      </div>
+
+      <div class="home-stage paper-card">
+        <div class="home-badge-row">
+          <span class="unit-pill">國小三年級社會・第四單元《健康成長的快樂童年》</span>
+          <button id="btn-home-sound" class="btn btn-icon-pill sound-toggle" type="button" aria-label="切換音效">
+            <span class="sound-icon">🔊</span>
+            <span class="sound-label">音效：開</span>
+          </button>
+        </div>
+
+        <div class="home-hero">
+          <div class="home-illustration" id="home-diorama"></div>
+          <div class="home-copy">
+            <p class="story-tag">3D 立體紙雕校園探險</p>
+            <h1 class="game-title">童年守護者：<br /><span>消失的五把鑰匙</span></h1>
+            <div class="story-box">
+              <p>
+                童年守護學校原本充滿笑聲，但守護<strong>健康、安全、隱私、平等、尊重</strong>的五把鑰匙突然消失，校園守護系統也跟著停止運作了！
+              </p>
+              <p>
+                現在，請你化身「童年守護者」，探索五間神祕密室，動腦解開線索與密碼鎖，找回五把鑰匙，開啟「快樂童年之門」！
+              </p>
+            </div>
+
+            <div class="home-actions">
+              <button id="btn-start-game" class="btn btn-primary btn-xl" type="button">
+                🗝️ 開始探險
+              </button>
+              <button id="btn-how-to-play" class="btn btn-secondary btn-lg" type="button">
+                📖 遊戲說明
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-keys-preview" aria-label="五把守護鑰匙預覽">
+          <div class="key-chip green"><span class="dot"></span>健康鑰匙</div>
+          <div class="key-chip yellow"><span class="dot"></span>安全鑰匙</div>
+          <div class="key-chip blue"><span class="dot"></span>隱私鑰匙</div>
+          <div class="key-chip purple"><span class="dot"></span>平等鑰匙</div>
+          <div class="key-chip red"><span class="dot"></span>尊重鑰匙</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 遊戲主畫面 -->
+    <section id="screen-game" class="screen screen-game" aria-label="密室遊戲畫面">
+      <!-- 頂部狀態列 HUD -->
+      <header class="top-hud paper-panel">
+        <div class="hud-left">
+          <button id="btn-back-home" class="btn btn-ghost btn-sm" type="button" title="回到首頁">🏠 首頁</button>
+          <div class="room-title-wrap">
+            <span id="hud-room-badge" class="room-badge">第一關</span>
+            <h2 id="hud-room-name" class="room-name">生命補給室</h2>
+          </div>
+        </div>
+
+        <!-- 五把鑰匙蒐集進度 -->
+        <nav class="keys-progress" aria-label="五把鑰匙蒐集進度">
+          <button class="key-slot" data-room-index="0" type="button" title="第一關：綠色健康鑰匙">
+            <span class="key-orb green">🗝️</span>
+            <span class="key-text">健康</span>
+          </button>
+          <button class="key-slot" data-room-index="1" type="button" title="第二關：黃色安全鑰匙">
+            <span class="key-orb yellow">🗝️</span>
+            <span class="key-text">安全</span>
+          </button>
+          <button class="key-slot" data-room-index="2" type="button" title="第三關：藍色隱私鑰匙">
+            <span class="key-orb blue">🗝️</span>
+            <span class="key-text">隱私</span>
+          </button>
+          <button class="key-slot" data-room-index="3" type="button" title="第四關：紫色平等鑰匙">
+            <span class="key-orb purple">🗝️</span>
+            <span class="key-text">平等</span>
+          </button>
+          <button class="key-slot" data-room-index="4" type="button" title="第五關：紅色尊重鑰匙">
+            <span class="key-orb red">🗝️</span>
+            <span class="key-text">尊重</span>
+          </button>
+          <button class="key-slot gate-slot" data-room-index="5" type="button" title="最終關卡：快樂童年之門">
+            <span class="key-orb gate">🚪</span>
+            <span class="key-text">大門</span>
+          </button>
+        </nav>
+
+        <div class="hud-right">
+          <button id="btn-mission" class="btn btn-soft btn-sm" type="button">📋 任務說明</button>
+          <button id="btn-hint" class="btn btn-amber btn-sm" type="button">💡 提示</button>
+          <button id="btn-reset-room" class="btn btn-soft btn-sm" type="button">🔄 重新挑戰</button>
+          <button id="btn-game-sound" class="btn btn-icon-pill btn-sm sound-toggle" type="button" aria-label="切換音效">
+            <span class="sound-icon">🔊</span>
+            <span class="sound-label">音效：開</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 主工作區：左側立體場景 + 右側互動任務／解謎面板 -->
+      <main class="game-workspace">
+        <div class="scene-column">
+          <div class="scene-header-bar">
+            <div id="scene-subtitle" class="scene-subtitle">點擊場景中發光的物品來探索線索！</div>
+            <div class="task-progress-pill">
+              任務進度：<strong id="task-progress-text">0 / 2</strong>
+            </div>
+          </div>
+
+          <div class="diorama-frame paper-card">
+            <div id="scene-svg-container" class="scene-svg-container" role="region" aria-label="立體紙雕密室場景"></div>
+            <!-- 浮動操作提示條（點選替代拖曳時顯示） -->
+            <div id="selection-banner" class="selection-banner hidden" role="status">
+              <span id="selection-banner-text">已選取：</span>
+              <button id="btn-cancel-selection" class="btn btn-xs btn-ghost" type="button">取消選取</button>
+            </div>
+          </div>
+
+          <!-- 下方道具與線索背包 -->
+          <section class="backpack-bar paper-panel" aria-label="線索背包與密碼線索">
+            <div class="backpack-section items-section">
+              <div class="section-heading">
+                <span>🎒 道具線索背包</span>
+                <small id="backpack-hint">點選場景物品放入背包，或點選／拖曳使用</small>
+              </div>
+              <div id="backpack-items" class="backpack-items"></div>
+            </div>
+
+            <div class="backpack-section clues-section">
+              <div class="section-heading">
+                <span>🔢 順序密碼線索卡</span>
+                <small id="clue-order-hint">完成知識任務依序解鎖</small>
+              </div>
+              <div id="clue-cards" class="clue-cards"></div>
+              <button id="btn-open-chest" class="btn btn-chest" type="button">
+                🧰 開啟寶箱鎖
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 右側：互動解謎與任務面板 -->
+        <aside class="puzzle-column paper-panel" aria-label="關卡任務與解謎區">
+          <div class="puzzle-tabs" id="puzzle-tabs"></div>
+          <div id="puzzle-body" class="puzzle-body"></div>
+          <div id="feedback-box" class="feedback-box hidden" role="status" aria-live="polite"></div>
+        </aside>
+      </main>
+    </section>
+
+    <!-- 過關學習成果畫面 -->
+    <section id="screen-victory" class="screen screen-victory" aria-label="通關與學習成果">
+      <div class="victory-card paper-card">
+        <div id="victory-scene-wrap" class="victory-scene-wrap"></div>
+        <div class="victory-badge-area">
+          <div class="guardian-badge" aria-label="童年守護者徽章">
+            <div class="badge-ribbon">★ 童年守護者徽章 ★</div>
+            <div class="badge-seal">🛡️</div>
+            <div class="badge-sub">健康・安全・隱私・平等・尊重</div>
+          </div>
+          <h2 class="victory-title">大門開啟！校園恢復笑聲了！</h2>
+          <p class="victory-quote">
+            「恭喜你成為童年守護者！每個孩子都值得擁有健康、安全、平等且受到尊重的快樂童年。」
+          </p>
+        </div>
+
+        <div class="learning-report">
+          <h3>📊 你的學習成果與複習小叮嚀</h3>
+          <div id="learning-report-grid" class="report-grid"></div>
+        </div>
+
+        <div class="victory-actions">
+          <button id="btn-play-again" class="btn btn-primary btn-xl" type="button">🔄 重新開始冒險</button>
+          <button id="btn-victory-home" class="btn btn-secondary btn-lg" type="button">🏠 回到首頁</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 通用彈窗遮罩 -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card paper-card">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">標題</h3>
+        <button id="btn-modal-close" class="btn btn-icon-close" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div id="modal-content" class="modal-content"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="data.js"></script>
+  <script src="scenes.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
