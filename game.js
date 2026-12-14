@@ -216,9 +216,10 @@
     }
     state.currentRoomIndex = roomIdx;
     state.activeTaskIndex = 0;
-    state.feedback = null;
     setSelection(null);
     renderGame();
+    const nextRoom = ROOMS_DATA[roomIdx];
+    setFeedback('info', `歡迎來到「${nextRoom.name}」！請觀察場景線索並完成本關任務。`);
   }
 
   function resetCurrentRoom() {
@@ -1458,7 +1459,8 @@
       Audio.playClick();
       showScreen('game');
       renderGame();
-      setFeedback('info', '歡迎來到生命補給室！請點擊健康中心裡的物品放進背包，並完成兩項任務。');
+      const activeRoom = ROOMS_DATA[state.currentRoomIndex];
+      setFeedback('info', `歡迎來到「${activeRoom.name}」！請觀察場景線索並完成本關任務。`);
     });
 
     document.getElementById('btn-how-to-play').addEventListener('click', () => {

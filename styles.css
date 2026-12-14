@@ -396,14 +396,23 @@ button {
 
 .hud-left {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.hud-left .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .room-title-wrap {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 8px;
+  min-width: 0;
 }
 
 .room-badge {
@@ -413,6 +422,8 @@ button {
   font-size: 0.88rem;
   padding: 4px 11px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .room-name {
@@ -1461,6 +1472,13 @@ button {
   }
   .home-stage {
     padding: 18px;
+  }
+  .top-hud {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .room-name {
+    font-size: 1.08rem;
   }
   .slots-grid,
   .hazard-list,
